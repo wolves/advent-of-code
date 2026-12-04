@@ -1,4 +1,4 @@
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Color {
     Red,
     Orange,
@@ -30,6 +30,14 @@ const PATTERN_LEN: i32 = 6;
 pub(crate) fn distance(from: Color, to: Color) -> i32 {
     let diff = to as i32 - from as i32;
     (diff - 1).rem_euclid(PATTERN_LEN) + 1
+}
+
+pub(crate) fn parse_program(
+    input: &str,
+) -> miette::Result<Vec<Color>> {
+    let program = input.trim();
+
+    program.chars().map(Color::try_from).collect()
 }
 
 #[cfg(test)]

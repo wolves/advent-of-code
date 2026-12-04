@@ -2,17 +2,11 @@ use std::iter::once;
 
 use itertools::Itertools;
 
-use crate::color::{Color, distance};
+use crate::color::{Color, distance, parse_program};
 
 #[tracing::instrument]
 pub fn process(input: &str) -> miette::Result<String> {
-    let program = input.trim();
-
-    let colors: Vec<Color> = program
-        .chars()
-        .map(Color::try_from)
-        .collect::<Result<_, _>>()?;
-
+    let colors = parse_program(input)?;
     let result = once(Color::Red)
         .chain(colors)
         .tuple_windows()
